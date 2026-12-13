@@ -1,0 +1,257 @@
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
+import { getHomeContent, getSettings } from "@/lib/content";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  return {
+    title: { absolute: s.seoTitle || s.fullName },
+    description: s.seoDescription || undefined,
+    openGraph: { title: s.seoTitle || s.fullName, description: s.seoDescription || undefined, type: "profile" },
+  };
+}
+
+const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
+
+export default async function HomePage() {
+  const c = await getHomeContent();
+  const s = c.settings;
+
+  const personLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: s.fullName,
+    honorificSuffix: s.postNominals || undefined,
+    description: s.seoDescription || undefined,
+    alumniOf: c.education.map((e) => e.institution),
+    award: c.honours.filter((h) => /sitara|award/i.test(h.title)).map((h) => h.title),
+    sameAs: [s.linkedinUrl, s.xUrl].filter(Boolean),
+  };
+
+  return (
+    <main id="top">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }} />
+
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-grid">
+            <div>
+              {s.heroEyebrow && <p className="eyebrow">{s.heroEyebrow}</p>}
+              <h1>{s.fullName}</h1>
+              {s.postNominals && <p className="post">{s.postNominals}</p>}
+              <p className="lead">{s.heroLead}</p>
+              <div className="ctas">
+                <a className="btn btn-primary" href="#contact">Invite to speak</a>
+                <a className="btn btn-ghost" href="#about">Read full bio</a>
+              </div>
+            </div>
+            <div className="portrait" role="img" aria-label={s.headshotUrl ? `Portrait of ${s.fullName}` : "Headshot placeholder"}>
+              {s.headshotUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={s.headshotUrl} alt={`Portrait of ${s.fullName}`} />
+              ) : (
+                <>
+                  <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#B08D57" strokeWidth="1" aria-hidden="true">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+                  </svg>
+                  <span>Add a headshot URL in Admin → Site settings</span>
+                </>
+              )}
+            </div>
+          </div>
+          {c.stats.length > 0 && (
+            <div className="stats">
+              {c.stats.map((st) => (
+                <div className="stat" key={st.id}>
+                  <b>{st.value}</b>
+                  <small>{st.label}</small>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="about">
+        <div className="wrap">
+          <p className="eyebrow">About</p>
+          <h2>{s.aboutTitle}</h2>
+          {s.aboutLead && <p className="lead">{s.aboutLead}</p>}
+          {c.phases.length > 0 && (
+            <div className="phases">
+              {c.phases.map((p) => (
+                <article className="phase" key={p.id}>
+                  <div className="num">{p.kicker}</div>
+                  <h3>{p.title}</h3>
+                  {p.years && <div className="yrs">{p.years}</div>}
+                  <ul>
+                    {lines(p.points).map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          )}
+          {c.timeline.length > 0 && (
+            <div className="timeline" aria-label="Career timeline">
+              {c.timeline.map((t) => (
+                <div className="t-item" key={t.id}>
+                  <div className="when">{t.whenLabel}</div>
+                  <h3>{t.title}</h3>
+                  {t.description && <p>{t.description}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+          {(c.education.length > 0 || c.honours.length > 0) && (
+            <div className="two" style={{ marginTop: 24 }}>
+              <div>
+                <p className="eyebrow">Education</p>
+                <ul className="list">
+                  {c.education.map((e) => (
+                    <li key={e.id}>
+                      <b>{e.qualification}</b>
+                      <span>
+                        {e.institution}
+                        {e.year ? ` · ${e.year}` : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="eyebrow">Honours &amp; professional courses</p>
+                <ul className="list">
+                  {c.honours.map((h) => (
+                    <li key={h.id}>
+                      <b>{h.title}</b>
+                      {h.detail && <span>{h.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="expertise">
+        <div className="wrap">
+          <p className="eyebrow">Expertise</p>
+          <h2>{s.expertiseTitle}</h2>
+          {s.expertiseLead && <p className="lead">{s.expertiseLead}</p>}
+          <div className="areas">
+            {c.expertise.map((e) => (
+              <div className="area" key={e.id}>
+                <h3>{e.title}</h3>
+                <p>{e.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="speaking" className="band">
+        <div className="wrap">
+          <p className="eyebrow">Speaking</p>
+          <h2>{s.speakingTitle}</h2>
+          {s.speakingLead && <p className="lead">{s.speakingLead}</p>}
+          <div className="talks">
+            {c.talks.map((t) => (
+              <div className="talk" key={t.id}>
+                <h3>{t.title}</h3>
+                <p>{t.description}</p>
+              </div>
+            ))}
+          </div>
+          {s.speakingForums && (
+            <p className="events">
+              <b>Forums:</b> {s.speakingForums}
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section id="publications">
+        <div className="wrap">
+          <div className="two">
+            <div>
+              <p className="eyebrow">Publications</p>
+              <h2>Writing</h2>
+              {s.publicationsLead && <p className="lead">{s.publicationsLead}</p>}
+            </div>
+            <ul className="list">
+              {c.publications.length === 0 && (
+                <li>
+                  <span>Publications will be listed here soon.</span>
+                </li>
+              )}
+              {c.publications.map((p) => (
+                <li key={p.id}>
+                  {p.topic && <span className="tag">{p.topic}</span>}
+                  <b>
+                    {p.url ? (
+                      <a href={p.url} target="_blank" rel="noopener noreferrer">
+                        {p.title}
+                      </a>
+                    ) : (
+                      p.title
+                    )}
+                  </b>
+                  <span>{[p.outlet, p.year].filter(Boolean).join(" · ")}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="teaching">
+        <div className="wrap">
+          <div className="two">
+            <div>
+              <p className="eyebrow">Teaching &amp; leadership</p>
+              <h2>{s.teachingTitle}</h2>
+              {s.teachingLead && <p className="lead">{s.teachingLead}</p>}
+            </div>
+            <ul className="list">
+              {c.teaching.map((t) => (
+                <li key={t.id}>
+                  <b>{t.title}</b>
+                  <span>{t.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div className="wrap">
+          <div className="two">
+            <div>
+              <p className="eyebrow">Contact</p>
+              <h2>{s.contactTitle}</h2>
+              {s.contactLead && <p className="lead">{s.contactLead}</p>}
+              <p style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
+                {s.linkedinUrl && (
+                  <a className="btn btn-ghost" href={s.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                )}
+                {s.xUrl && (
+                  <a className="btn btn-ghost" href={s.xUrl} target="_blank" rel="noopener noreferrer">X</a>
+                )}
+                {s.publicEmail && (
+                  <a className="btn btn-ghost" href={`mailto:${s.publicEmail}`}>Email</a>
+                )}
+              </p>
+            </div>
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
