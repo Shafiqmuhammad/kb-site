@@ -3,6 +3,7 @@ import { drizzle as drizzleNeon } from "drizzle-orm/neon-http";
 import { drizzle as drizzlePg, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
+import { cleanEnv } from "@/lib/env";
 
 export type Database = NodePgDatabase<typeof schema>;
 
@@ -16,8 +17,9 @@ const globalForDb = globalThis as unknown as { __db?: Database };
  */
 export function db(): Database {
   if (globalForDb.__db) return globalForDb.__db;
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set. Copy .env.example to .env.local and fill it in.");
+  const url = cleanEnv("DATABASE_URL");
+  if (!url) throw new Error("DATABASE_URL is not set. Add it to .env.local (local) or Vercel > Settings > Environment Variables, then redeploy.");
+  if (!/^postgres(ql)?:\/\//.test(url)) throw new Error("DATABASE_URL must start with postgresql:// (check for extra characters when pasting).");
 
   const client = url.includes("neon.tech")
     ? (drizzleNeon(neon(url), { schema }) as unknown as Database)

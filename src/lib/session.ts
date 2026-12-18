@@ -1,4 +1,5 @@
 import { jwtVerify, SignJWT } from "jose";
+import { cleanEnv } from "./env";
 
 /** Edge-safe session helpers, shared by middleware and server code. */
 
@@ -7,7 +8,7 @@ export const SESSION_COOKIE = "kb_admin_session";
 export type Session = { adminId: number; email: string; name: string };
 
 function secretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET;
+  const secret = cleanEnv("AUTH_SECRET");
   if (!secret || secret.length < 32) {
     throw new Error("AUTH_SECRET must be set to a random string of at least 32 characters.");
   }

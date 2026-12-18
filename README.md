@@ -74,6 +74,27 @@ After the admin exists, delete `ADMIN_PASSWORD` from `.env.local`. To reload all
 2. Add the environment variables `DATABASE_URL` and `AUTH_SECRET`.
 3. Deploy. Migrations and seeding run from your machine against the same Neon database (step 3), so the build doesn't need to touch the database.
 
+## Troubleshooting a deployed site
+
+Open **`/api/health`** on the live site (for example `https://your-site.vercel.app/api/health`). It reports, without showing any secrets:
+
+- whether `DATABASE_URL` and `AUTH_SECRET` are set (and whether they were pasted with quotes, which the app now strips automatically);
+- whether the database answers, and which tables are missing;
+- whether content and an admin account exist;
+- a plain-English next step for each problem.
+
+If the site itself fails, visitors see a "temporarily unavailable" page with a reference number instead of a blank error.
+
+## Theme art and motion
+
+- `public/art/hero-sky.svg`: night sky with animated flight paths, map contours and a travelling aircraft (hero background)
+- `public/art/orbits.svg`: radar rings and a rotating sweep (Speaking section)
+- `public/art/contours.svg`: subtle map-contour texture (About and Teaching)
+- `public/og.png`: 1200×630 social-share image; `src/app/icon.svg`: favicon
+- Glass surfaces (`.glass`, `.glass-light`), drifting light orbs, a floating portrait card, scroll-reveal (`data-reveal`, `data-reveal-stagger`) and hover lift and sheen
+
+All of it is code-generated vector art, so it stays sharp and small. Every animation stops for visitors who have "reduce motion" turned on.
+
 ## Scripts
 
 | Script | What it does |

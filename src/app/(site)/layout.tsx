@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getNavPages, getSettings } from "@/lib/content";
+import { RevealObserver } from "@/components/RevealObserver";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </nav>
       </header>
       {children}
+      <RevealObserver />
       <footer>
         <div className="wrap">
           <span>

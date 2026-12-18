@@ -9,6 +9,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return { title: "Not found" };
   const page = await getPublishedPage(slug);
   if (!page) return { title: "Not found" };
   return {
@@ -17,8 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export default async function CmsPage({ params }: Props) {
   const { slug } = await params;
+  if (!SLUG.test(slug)) notFound(); // e.g. favicon.ico, robots.txt: no database lookup
   const page = await getPublishedPage(slug);
   if (!page) notFound();
 

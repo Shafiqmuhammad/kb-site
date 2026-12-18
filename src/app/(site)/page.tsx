@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: s.seoTitle || s.fullName },
     description: s.seoDescription || undefined,
-    openGraph: { title: s.seoTitle || s.fullName, description: s.seoDescription || undefined, type: "profile" },
+    openGraph: { title: s.seoTitle || s.fullName, description: s.seoDescription || undefined, type: "profile", images: [{ url: "/og.png", width: 1200, height: 630 }] },
   };
 }
 
@@ -35,9 +35,16 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }} />
 
       <section className="hero">
+        <div className="hero-art" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/hero-sky.svg" alt="" />
+        </div>
+        <span className="orb a" aria-hidden="true" />
+        <span className="orb b" aria-hidden="true" />
+        <span className="orb c" aria-hidden="true" />
         <div className="wrap">
           <div className="hero-grid">
-            <div>
+            <div className="hero-in">
               {s.heroEyebrow && <p className="eyebrow">{s.heroEyebrow}</p>}
               <h1>{s.fullName}</h1>
               {s.postNominals && <p className="post">{s.postNominals}</p>}
@@ -47,7 +54,7 @@ export default async function HomePage() {
                 <a className="btn btn-ghost" href="#about">Read full bio</a>
               </div>
             </div>
-            <div className="portrait" role="img" aria-label={s.headshotUrl ? `Portrait of ${s.fullName}` : "Headshot placeholder"}>
+            <div className="portrait glass" role="img" aria-label={s.headshotUrl ? `Portrait of ${s.fullName}` : "Headshot placeholder"}>
               {s.headshotUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={s.headshotUrl} alt={`Portrait of ${s.fullName}`} />
@@ -62,7 +69,7 @@ export default async function HomePage() {
             </div>
           </div>
           {c.stats.length > 0 && (
-            <div className="stats">
+            <div className="stats" data-reveal>
               {c.stats.map((st) => (
                 <div className="stat" key={st.id}>
                   <b>{st.value}</b>
@@ -80,7 +87,7 @@ export default async function HomePage() {
           <h2>{s.aboutTitle}</h2>
           {s.aboutLead && <p className="lead">{s.aboutLead}</p>}
           {c.phases.length > 0 && (
-            <div className="phases">
+            <div className="phases" data-reveal-stagger>
               {c.phases.map((p) => (
                 <article className="phase" key={p.id}>
                   <div className="num">{p.kicker}</div>
@@ -96,7 +103,7 @@ export default async function HomePage() {
             </div>
           )}
           {c.timeline.length > 0 && (
-            <div className="timeline" aria-label="Career timeline">
+            <div className="timeline" aria-label="Career timeline" data-reveal-stagger>
               {c.timeline.map((t) => (
                 <div className="t-item" key={t.id}>
                   <div className="when">{t.whenLabel}</div>
@@ -107,7 +114,7 @@ export default async function HomePage() {
             </div>
           )}
           {(c.education.length > 0 || c.honours.length > 0) && (
-            <div className="two" style={{ marginTop: 24 }}>
+            <div className="two" style={{ marginTop: 24 }} data-reveal>
               <div>
                 <p className="eyebrow">Education</p>
                 <ul className="list">
@@ -143,7 +150,7 @@ export default async function HomePage() {
           <p className="eyebrow">Expertise</p>
           <h2>{s.expertiseTitle}</h2>
           {s.expertiseLead && <p className="lead">{s.expertiseLead}</p>}
-          <div className="areas">
+          <div className="areas" data-reveal-stagger>
             {c.expertise.map((e) => (
               <div className="area" key={e.id}>
                 <h3>{e.title}</h3>
@@ -155,13 +162,17 @@ export default async function HomePage() {
       </section>
 
       <section id="speaking" className="band">
+        <div className="band-art" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/orbits.svg" alt="" />
+        </div>
         <div className="wrap">
           <p className="eyebrow">Speaking</p>
           <h2>{s.speakingTitle}</h2>
           {s.speakingLead && <p className="lead">{s.speakingLead}</p>}
-          <div className="talks">
+          <div className="talks" data-reveal-stagger>
             {c.talks.map((t) => (
-              <div className="talk" key={t.id}>
+              <div className="talk glass" key={t.id}>
                 <h3>{t.title}</h3>
                 <p>{t.description}</p>
               </div>
@@ -177,7 +188,7 @@ export default async function HomePage() {
 
       <section id="publications">
         <div className="wrap">
-          <div className="two">
+          <div className="two" data-reveal>
             <div>
               <p className="eyebrow">Publications</p>
               <h2>Writing</h2>
@@ -211,7 +222,7 @@ export default async function HomePage() {
 
       <section id="teaching">
         <div className="wrap">
-          <div className="two">
+          <div className="two" data-reveal>
             <div>
               <p className="eyebrow">Teaching &amp; leadership</p>
               <h2>{s.teachingTitle}</h2>
@@ -231,7 +242,7 @@ export default async function HomePage() {
 
       <section id="contact">
         <div className="wrap">
-          <div className="two">
+          <div className="two" data-reveal>
             <div>
               <p className="eyebrow">Contact</p>
               <h2>{s.contactTitle}</h2>
