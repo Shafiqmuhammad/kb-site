@@ -13,11 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const DEFAULT_PHOTO = "/images/headshot.jpg";
+
 const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
 
 export default async function HomePage() {
   const c = await getHomeContent();
   const s = c.settings;
+  const photo = s.headshotUrl || DEFAULT_PHOTO;
 
   const personLd = {
     "@context": "https://schema.org",
@@ -54,17 +57,31 @@ export default async function HomePage() {
                 <a className="btn btn-ghost" href="#about">Read full bio</a>
               </div>
             </div>
-            <div className="portrait glass" role="img" aria-label={s.headshotUrl ? `Portrait of ${s.fullName}` : "Headshot placeholder"}>
-              {s.headshotUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={s.headshotUrl} alt={`Portrait of ${s.fullName}`} />
-              ) : (
-                <>
-                  <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#B08D57" strokeWidth="1" aria-hidden="true">
-                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
-                  </svg>
-                  <span>Add a headshot URL in Admin → Site settings</span>
-                </>
+            <div className="portrait-wrap" data-tilt>
+              <span className="portrait-ring" aria-hidden="true" />
+              <figure className="portrait-frame glass">
+                <div className="portrait-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo} alt={`Portrait of ${s.fullName}`} width={1024} height={1280} fetchPriority="high" />
+                </div>
+                <figcaption className="portrait-caption">
+                  <b>{s.fullName}</b>
+                  {s.postNominals && <span>{s.postNominals}</span>}
+                </figcaption>
+              </figure>
+              {c.stats[0] && (
+                <div className="float-badge glass" aria-hidden="true">
+                  <b>{c.stats[0].value}</b>
+                  <span>{c.stats[0].label}</span>
+                </div>
+              )}
+              {c.stats[3] && (
+                <div className="float-chip glass" aria-hidden="true">
+                  <i />
+                  <span>
+                    {c.stats[3].value} · {c.stats[3].label}
+                  </span>
+                </div>
               )}
             </div>
           </div>

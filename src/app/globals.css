@@ -260,3 +260,111 @@ header{background:rgba(247,245,240,.72);-webkit-backdrop-filter:blur(14px) satur
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass{background:rgba(20,36,60,.85)} .glass-light,.phase,.area,.cform{background:rgba(255,255,255,.92)}
 }
+
+/* =========================================================
+   Glass v2: frosted grain, light edges, spotlight, tilt
+   ========================================================= */
+:root{
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --edge-dark:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 35%,rgba(217,183,126,.35) 70%,rgba(255,255,255,.12));
+  --edge-light:linear-gradient(140deg,rgba(255,255,255,1),rgba(255,255,255,.4) 40%,rgba(176,141,87,.45) 75%,rgba(255,255,255,.8));
+}
+
+/* Dark glass (hero, speaking) */
+.glass{
+  background:
+    radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 60%),
+    var(--grain),
+    linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid transparent;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:0 24px 60px -12px rgba(3,10,22,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04);
+}
+/* gradient light edge drawn as a masked border */
+.glass::before,.phase::before,.area::before,.cform::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--edge-dark);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.phase::before,.area::before,.cform::before{background:var(--edge-light)}
+
+/* Light glass (about, expertise, contact) */
+.phase,.area,.cform{
+  position:relative;
+  background:
+    radial-gradient(320px circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.9),transparent 55%),
+    var(--grain),
+    linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.42));
+  border:1px solid transparent;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 18px 50px -18px rgba(15,30,51,.25),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.area{border-top:0}
+.area::after{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--navy),var(--brass))}
+
+/* Soft colour fields behind light sections so the blur has something to refract */
+#about,#expertise,#contact{position:relative;isolation:isolate}
+#about::before,#expertise::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 85% 18%,rgba(176,141,87,.16),transparent 70%),
+    radial-gradient(34% 34% at 8% 70%,rgba(61,107,166,.12),transparent 70%);
+}
+#expertise{background:var(--bg)}
+
+/* Hero photo: glass frame, tilt, floating badges */
+.portrait-wrap{position:relative;perspective:1200px;max-width:440px;justify-self:end;width:100%;isolation:isolate}
+.portrait-frame{position:relative;z-index:1}
+.portrait-frame{
+  margin:0;border-radius:26px;padding:14px;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s var(--ease);
+}
+.portrait-wrap{animation:float 9s ease-in-out infinite}
+.portrait-photo{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#14243A}
+.portrait-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;display:block;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.portrait-wrap:hover .portrait-photo img{transform:scale(1.06)}
+.portrait-photo::after{ /* glass reflection on the photo */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 28%),linear-gradient(to top,rgba(10,20,36,.65),transparent 38%);
+}
+.portrait-caption{position:absolute;left:30px;right:30px;bottom:30px;display:grid;gap:2px;color:#fff;z-index:2}
+.portrait-caption b{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.portrait-caption span{font-size:11.5px;letter-spacing:.12em;color:var(--brass2);font-weight:600}
+.portrait-ring{position:absolute;inset:-22px;border-radius:34px;border:1px dashed rgba(217,183,126,.35);z-index:-1;animation:spinSlow 60s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+.float-badge,.float-chip{position:absolute!important;border-radius:16px;color:#fff;z-index:5;animation:float 7s ease-in-out infinite}
+.float-badge{left:-46px;top:16%;padding:14px 18px;display:grid;gap:2px;min-width:150px;animation-delay:-2s}
+.float-badge b{font-family:Fraunces,serif;font-size:34px;line-height:1;color:#fff}
+.float-badge span{font-size:12.5px;color:#C9D4E3;max-width:150px;line-height:1.35}
+.float-chip{right:-34px;bottom:20%;padding:10px 14px;font-size:12.5px;line-height:1.35;font-weight:600;color:#E8EEF6;display:flex;align-items:center;gap:9px;border-radius:14px;max-width:210px;animation-delay:-4s}
+.float-chip i{flex:none}
+.float-chip i{width:8px;height:8px;border-radius:50%;background:var(--brass2);box-shadow:0 0 0 0 rgba(217,183,126,.6);animation:pulseG 2.4s ease-out infinite}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 rgba(217,183,126,.55)}80%{box-shadow:0 0 0 9px rgba(217,183,126,0)}100%{box-shadow:0 0 0 0 rgba(217,183,126,0)}}
+
+/* Stats bar as one glass slab */
+.hero .stats{position:relative;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 60%),var(--grain),linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 20px 50px -14px rgba(3,10,22,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* Header: lighter, crisper glass */
+header{background:linear-gradient(rgba(247,245,240,.78),rgba(247,245,240,.62));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 6px 24px -12px rgba(15,30,51,.25)}
+
+/* Talks: glass with brass glow on hover */
+.talk{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.talk:hover{box-shadow:0 30px 70px -18px rgba(0,0,0,.6),0 0 0 1px rgba(217,183,126,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+
+@media (max-width:860px){
+  .portrait-wrap{justify-self:center;max-width:360px;margin-top:8px}
+  .float-badge{left:-10px;top:8%}
+  .float-chip{right:-6px}
+}
+@media (prefers-reduced-motion: reduce){
+  .portrait-wrap,.portrait-frame,.portrait-ring,.float-badge,.float-chip,.float-chip i{animation:none!important}
+  .portrait-frame{transform:none!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(22,38,62,.92)}
+  .phase,.area,.cform{background:rgba(255,255,255,.95)}
+}
+@media (max-width:600px){.float-badge{display:none}.float-chip{right:8px;bottom:22%}}

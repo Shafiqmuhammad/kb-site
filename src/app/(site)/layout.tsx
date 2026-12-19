@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getNavPages, getSettings } from "@/lib/content";
 import { RevealObserver } from "@/components/RevealObserver";
+import { GlassFX } from "@/components/GlassFX";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </header>
       {children}
       <RevealObserver />
+      <GlassFX />
       <footer>
         <div className="wrap">
           <span>

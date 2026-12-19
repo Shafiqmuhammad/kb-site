@@ -16,7 +16,7 @@ const settings: typeof s.siteSettings.$inferInsert = {
   heroEyebrow: "Arms control · International law · Leadership",
   heroLead:
     "Fighter pilot, arms-control diplomat and teacher of international law, with 49 years in public service. Today I advise the Pakistan Air Force on training and character development, and teach the law of force at Quaid-i-Azam University.",
-  headshotUrl: "",
+  headshotUrl: "/images/headshot.jpg",
   aboutTitle: "Four stages, one thread: service",
   aboutLead:
     "My work has moved from the cockpit to the negotiating table, then to the classroom, and back to the Air Force to shape how it trains its leaders. Each stage built on the last.",
