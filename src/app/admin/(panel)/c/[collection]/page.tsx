@@ -59,6 +59,7 @@ export default async function CollectionList({ params, searchParams }: Props) {
           <p>No {col.label.toLowerCase()} yet.</p>
         </div>
       ) : (
+        <div className="tbl-wrap">
         <table className="tbl">
           <thead>
             <tr>
@@ -89,6 +90,7 @@ export default async function CollectionList({ params, searchParams }: Props) {
             })}
           </tbody>
         </table>
+        </div>
       )}
     </>
   );

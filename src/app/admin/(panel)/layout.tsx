@@ -14,7 +14,12 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="admin">
       <aside>
-        <Link className="brand" href="/admin">Site admin</Link>
+        <div className="adm-top">
+          <Link className="brand" href="/admin">Site admin</Link>
+          <label htmlFor="adm-menu" className="adm-menu-btn">Menu</label>
+        </div>
+        <input type="checkbox" id="adm-menu" className="adm-toggle" aria-label="Show admin menu" />
+        <div className="adm-links">
         <div className="who">Signed in as {session.email}</div>
         <AdminNavLink href="/admin">Dashboard</AdminNavLink>
         <AdminNavLink href="/admin/settings">Site settings</AdminNavLink>
@@ -36,6 +41,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <form action={logout}>
           <button type="submit">Sign out</button>
         </form>
+        </div>
       </aside>
       <main>{children}</main>
     </div>

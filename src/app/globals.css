@@ -416,3 +416,130 @@ header{background:linear-gradient(rgba(247,245,240,.78),rgba(247,245,240,.62));-
 .talk.glass::after{display:none}
 
 .globe-label.flip{padding:5px 14px 5px 9px}.globe-label.flip::before{left:auto;right:5px}
+
+/* =========================================================
+   Responsive layout: large screens → tablets → phones
+   ========================================================= */
+img,svg,video,canvas{max-width:100%}
+.hero-globe{left:calc(50% - 60px);right:auto;width:clamp(900px,70vw,1180px)}
+.menu-toggle{display:none}
+.mobile-menu{display:none}
+
+/* Large desktops: use a little more width */
+@media (min-width:1600px){
+  .wrap{max-width:1240px}
+  .hero-grid{gap:88px}
+}
+
+/* Small laptops / tablets landscape */
+@media (max-width:1100px){
+  .hero-grid{gap:40px;grid-template-columns:1.2fr 1fr}
+  .hero-globe{left:calc(50% - 10px)}
+  .float-chip{right:6px}
+  .float-badge{left:-16px}
+  .links{gap:20px}
+  .stat b{font-size:clamp(26px,3.2vw,36px)}
+}
+
+/* Tablets portrait and phones: menu button replaces the links */
+@media (max-width:860px){
+  nav.wrap{height:64px}
+  .links{display:none}
+  .header-cta{padding:10px 16px;font-size:14px}
+  .menu-toggle{display:inline-grid;place-content:center;gap:5px;width:44px;height:44px;margin-left:10px;border-radius:10px;border:1px solid rgba(15,30,51,.18);background:rgba(255,255,255,.55);cursor:pointer}
+  .menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy);transition:transform .3s var(--ease),opacity .3s}
+  .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-toggle.open span:nth-child(2){opacity:0}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{display:block;position:absolute;top:calc(100% + 8px);left:12px;right:12px;padding:10px;border-radius:18px;
+    background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.72));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+    border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 60px -16px rgba(15,30,51,.35);
+    opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none}
+  .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu nav{display:grid;gap:2px}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600;font-size:16px}
+  .mobile-menu a:hover,.mobile-menu a:focus-visible{background:rgba(15,30,51,.06)}
+  .mobile-menu .btn{justify-content:center;margin-top:8px;color:#fff}
+  .hero-grid{grid-template-columns:1fr}
+  .phases{grid-template-columns:1fr 1fr}
+  .talks{grid-template-columns:1fr}
+  section{padding:72px 0}
+}
+
+/* Phones */
+@media (max-width:560px){
+  section{padding:60px 0}
+  section h2{font-size:clamp(28px,8vw,34px)}
+  .lead{font-size:17px}
+  .hero{padding:64px 0 56px}
+  .hero h1{font-size:clamp(38px,11vw,48px)}
+  .hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero .ctas .btn{text-align:center;padding:13px 10px}
+  .portrait-ring{inset:-10px}
+  .phases{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr}
+  /* stats become tidy rows: value left, label right */
+  .hero .stats{grid-template-columns:1fr;margin-top:48px}
+  .hero .stat{display:grid;grid-template-columns:minmax(96px,auto) 1fr;align-items:center;gap:14px;padding:16px 18px;border-right:0;border-bottom:1px solid var(--glass-line)}
+  .hero .stat:last-child{border-bottom:0}
+  .hero .stat b{font-size:26px}
+  .hero .stat small{font-size:13.5px;line-height:1.4}
+  .timeline{padding-left:26px}
+  .t-item h3{font-size:19px}
+  .two{gap:32px}
+  .cform{padding:22px}
+  .talk{padding:20px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+
+/* Very small phones */
+@media (max-width:380px){
+  .wrap{padding:0 18px}
+  .header-cta{display:none}
+  .logo{font-size:18px}
+  .hero .ctas{grid-template-columns:1fr}
+  .eyebrow{letter-spacing:.12em}
+}
+
+/* Touch screens: no hover-only effects */
+@media (hover:none){
+  .phase:hover,.area:hover,.talk:hover{--lift:0px}
+  .glass::after{display:none}
+}
+
+/* ---------- Admin on phones ---------- */
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm-menu-btn{display:none}
+.adm-toggle{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px;border:1px solid var(--line)}
+.tbl-wrap .tbl{border:0;min-width:640px}
+.toolbar{flex-wrap:wrap}
+@media (max-width:860px){
+  .admin aside{padding:14px 16px;position:sticky;top:0;z-index:20;height:auto;max-height:100vh}
+  .admin aside .brand{margin:0}
+  .adm-menu-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .adm-links{display:none;padding-top:10px;max-height:calc(100vh - 70px);overflow:auto}
+  .adm-toggle:checked ~ .adm-links{display:block}
+  .adm-toggle:focus-visible ~ .adm-top .adm-menu-btn{outline:3px solid var(--brass)}
+  .admin main{padding:22px 16px}
+  .admin h1{font-size:25px}
+  .panel{padding:18px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .form-actions .btn{flex:1 1 auto;text-align:center}
+  .login{padding:28px 22px}
+}
+/* let grid columns shrink below their content's natural width (long select options, buttons) */
+.two>*,.hero-grid>*,.cform>*,.row>*{min-width:0}
+.cform input,.cform select,.cform textarea,.panel input,.panel select,.panel textarea{width:100%;max-width:100%}
+.mobile-menu nav{height:auto;justify-content:stretch;align-items:stretch}
+/* the header's own blur stops the menu from blurring the page, so make the panel nearly solid */
+@media (max-width:860px){.mobile-menu{background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(247,245,240,.96))}}
+@media (max-width:860px){.mobile-menu{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:860px){.mobile-menu{position:fixed;z-index:60;left:12px;right:12px;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(247,245,240,.86))}}
+@media (max-width:860px){
+  .header-cta{margin-left:auto}
+  /* centre the globe behind the photo on tablets and phones (overrides the desktop placement above) */
+  .hero-globe{left:50%;right:auto;width:min(150vw,980px);transform:translateX(-50%);top:auto;bottom:-40px;height:min(720px,130vw)}
+}
+@media (max-width:560px){.hero-globe{bottom:120px;height:140vw}}

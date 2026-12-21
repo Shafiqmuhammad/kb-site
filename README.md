@@ -105,6 +105,17 @@ All of it is code-generated vector art, so it stays sharp and small. Every anima
 - To change the cities, edit the `CITIES` list in `Globe.tsx`.
 - The cards in About, Expertise and Speaking tilt in 3D under the mouse, with layered depth.
 
+## Responsive design
+
+Tested at 320, 375, 414, 768, 1024, 1280 and 1920 px wide, with no sideways scrolling at any width.
+
+- **Phones and tablets (860px and below):** a menu button replaces the top links and opens a frosted-glass menu (closes on Escape, after choosing a link, or tapping outside). The globe sits behind the photo, without city labels.
+- **Phones (560px and below):** career and expertise cards stack in one column, the highlights become tidy rows, and the buttons sit side by side.
+- **Very small phones (380px and below):** the "Get in touch" button moves into the menu.
+- **Large screens (1600px and up):** the content uses a slightly wider column.
+- **Touch screens:** hover-only effects are turned off.
+- **Admin panel on phones:** the sidebar folds into a Menu button, and tables scroll sideways.
+
 ## Scripts
 
 | Script | What it does |

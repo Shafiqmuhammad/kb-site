@@ -2,11 +2,20 @@ import Link from "next/link";
 import { getNavPages, getSettings } from "@/lib/content";
 import { RevealObserver } from "@/components/RevealObserver";
 import { GlassFX } from "@/components/GlassFX";
+import { MobileNav } from "@/components/MobileNav";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, navPages] = await Promise.all([getSettings(), getNavPages()]);
+  const navItems = [
+    { href: "/#about", label: "About" },
+    { href: "/#expertise", label: "Expertise" },
+    { href: "/#speaking", label: "Speaking" },
+    { href: "/#publications", label: "Publications" },
+    { href: "/#teaching", label: "Teaching" },
+    ...navPages.map((p) => ({ href: `/${p.slug}`, label: p.title })),
+  ];
 
   return (
     <>
@@ -20,20 +29,16 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <span>.</span>
           </Link>
           <ul className="links">
-            <li><Link href="/#about">About</Link></li>
-            <li><Link href="/#expertise">Expertise</Link></li>
-            <li><Link href="/#speaking">Speaking</Link></li>
-            <li><Link href="/#publications">Publications</Link></li>
-            <li><Link href="/#teaching">Teaching</Link></li>
-            {navPages.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/${p.slug}`}>{p.title}</Link>
+            {navItems.map((it) => (
+              <li key={it.href}>
+                <Link href={it.href}>{it.label}</Link>
               </li>
             ))}
           </ul>
-          <Link className="btn btn-primary" href="/#contact">
+          <Link className="btn btn-primary header-cta" href="/#contact">
             Get in touch
           </Link>
+          <MobileNav items={navItems} />
         </nav>
       </header>
       {children}
