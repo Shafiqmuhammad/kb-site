@@ -368,3 +368,51 @@ header{background:linear-gradient(rgba(247,245,240,.78),rgba(247,245,240,.62));-
   .phase,.area,.cform{background:rgba(255,255,255,.95)}
 }
 @media (max-width:600px){.float-badge{display:none}.float-chip{right:8px;bottom:22%}}
+
+/* =========================================================
+   3D: hero globe + card depth
+   ========================================================= */
+.hero-globe{position:absolute;top:0;bottom:0;left:46%;right:-20%;z-index:-1}
+.globe-host{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.globe-host.ready{opacity:1}
+.globe-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
+.globe-host.dragging .globe-canvas{cursor:grabbing}
+.globe-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.globe-label{position:absolute;left:0;top:0;display:grid;gap:1px;padding:5px 9px 5px 14px;margin:-12px 0 0 8px;border-radius:10px;
+  background:rgba(10,22,40,.45);border:1px solid rgba(217,183,126,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#E8EEF6;font-size:11.5px;line-height:1.25;white-space:nowrap;transition:opacity .3s;will-change:transform}
+.globe-label::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--brass2)}
+.globe-label b{font-weight:600}
+.globe-label span{font-size:10px;color:var(--brass2);letter-spacing:.04em}
+.globe-label.hub{border-color:rgba(255,255,255,.5);background:rgba(176,141,87,.35)}
+.globe-label.hub::before{background:#fff}
+.globe-hint{position:absolute;left:9%;bottom:150px;margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(217,183,126,.7);pointer-events:none}
+/* the SVG sky becomes the backdrop behind the globe */
+.hero-art img{opacity:.8}
+/* let drags reach the globe through empty parts of the hero */
+.hero .wrap{pointer-events:none}
+.hero .wrap .hero-in,.hero .wrap .portrait-wrap,.hero .wrap .stats{pointer-events:auto}
+/* portrait sits a little left of the globe's centre so both read */
+.hero .portrait-wrap{max-width:370px}
+
+/* Cards: 3D tilt with layered depth */
+.phases,.areas,.talks{perspective:1100px}
+.phase,.area,.talk{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .35s var(--ease),box-shadow .45s var(--ease),border-color .45s}
+.phase:hover,.area:hover,.talk:hover{--lift:-6px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift))}
+.phase>.num,.phase>h3,.area>h3{transform:translateZ(28px)}
+.phase>ul,.area>p,.phase>.yrs{transform:translateZ(14px)}
+.talk.glass{overflow:visible}
+.talk>h3{transform:translateZ(24px)}
+.talk>p{transform:translateZ(12px)}
+
+@media (max-width:860px){
+  .hero-globe{left:-35%;right:-35%;top:540px;bottom:auto;height:640px;opacity:.9}
+  .globe-labels{display:none}
+  .globe-hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .phase,.area,.talk{transform:none!important}
+}
+.talk.glass::after{display:none}
+
+.globe-label.flip{padding:5px 14px 5px 9px}.globe-label.flip::before{left:auto;right:5px}

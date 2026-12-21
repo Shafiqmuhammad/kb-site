@@ -29,17 +29,23 @@ export function GlassFX() {
           el.style.setProperty("--my", `${e.clientY - r.top}px`);
         }
         document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((t) => {
+          const card = t.dataset.tilt === "card";
+          const pad = card ? 0 : 80;
           const r = t.getBoundingClientRect();
-          const inside = e.clientX > r.left - 80 && e.clientX < r.right + 80 && e.clientY > r.top - 80 && e.clientY < r.bottom + 80;
+          const inside = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
           if (!inside) {
-            t.style.setProperty("--rx", "0deg");
-            t.style.setProperty("--ry", "0deg");
+            if (t.style.getPropertyValue("--ry") !== "0deg") {
+              t.style.setProperty("--rx", "0deg");
+              t.style.setProperty("--ry", "0deg");
+            }
             return;
           }
           const px = (e.clientX - (r.left + r.width / 2)) / r.width;
           const py = (e.clientY - (r.top + r.height / 2)) / r.height;
-          t.style.setProperty("--ry", `${(px * 10).toFixed(2)}deg`);
-          t.style.setProperty("--rx", `${(-py * 8).toFixed(2)}deg`);
+          const ky = card ? 9 : 10;
+          const kx = card ? 7 : 8;
+          t.style.setProperty("--ry", `${(px * ky).toFixed(2)}deg`);
+          t.style.setProperty("--rx", `${(-py * kx).toFixed(2)}deg`);
         });
       });
     };

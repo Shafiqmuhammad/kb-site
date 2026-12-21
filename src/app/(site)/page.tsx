@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { HeroGlobe } from "@/components/globe/HeroGlobe";
 import { getHomeContent, getSettings } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +43,7 @@ export default async function HomePage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/art/hero-sky.svg" alt="" />
         </div>
+        <HeroGlobe />
         <span className="orb a" aria-hidden="true" />
         <span className="orb b" aria-hidden="true" />
         <span className="orb c" aria-hidden="true" />
@@ -106,7 +108,7 @@ export default async function HomePage() {
           {c.phases.length > 0 && (
             <div className="phases" data-reveal-stagger>
               {c.phases.map((p) => (
-                <article className="phase" key={p.id}>
+                <article className="phase" key={p.id} data-tilt="card">
                   <div className="num">{p.kicker}</div>
                   <h3>{p.title}</h3>
                   {p.years && <div className="yrs">{p.years}</div>}
@@ -169,7 +171,7 @@ export default async function HomePage() {
           {s.expertiseLead && <p className="lead">{s.expertiseLead}</p>}
           <div className="areas" data-reveal-stagger>
             {c.expertise.map((e) => (
-              <div className="area" key={e.id}>
+              <div className="area" key={e.id} data-tilt="card">
                 <h3>{e.title}</h3>
                 <p>{e.description}</p>
               </div>
@@ -189,7 +191,7 @@ export default async function HomePage() {
           {s.speakingLead && <p className="lead">{s.speakingLead}</p>}
           <div className="talks" data-reveal-stagger>
             {c.talks.map((t) => (
-              <div className="talk glass" key={t.id}>
+              <div className="talk glass" key={t.id} data-tilt="card">
                 <h3>{t.title}</h3>
                 <p>{t.description}</p>
               </div>

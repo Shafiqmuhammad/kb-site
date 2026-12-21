@@ -95,6 +95,16 @@ If the site itself fails, visitors see a "temporarily unavailable" page with a r
 
 All of it is code-generated vector art, so it stays sharp and small. Every animation stops for visitors who have "reduce motion" turned on.
 
+## 3D hero globe
+
+`src/components/globe/Globe.tsx` draws an interactive Three.js globe behind the hero photo. It has dotted land from `public/globe-land.json` and animated arcs from Islamabad to Geneva, Vienna, The Hague, New York, Washington DC and Seoul. Visitors can drag it to rotate it.
+
+- Three.js is loaded only in the browser, after the page is ready, so it doesn't slow the first paint.
+- The globe pauses when it's off-screen or the tab is hidden, and stays still for "reduce motion".
+- Without WebGL, the animated SVG sky shows instead.
+- To change the cities, edit the `CITIES` list in `Globe.tsx`.
+- The cards in About, Expertise and Speaking tilt in 3D under the mouse, with layered depth.
+
 ## Scripts
 
 | Script | What it does |
