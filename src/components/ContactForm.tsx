@@ -29,7 +29,7 @@ export function ContactForm() {
           <option>Advisory / board role</option>
           <option>Guest lecture</option>
           <option>Media</option>
-          <option>Other</option>
+          <option>Others</option>
         </select>
       </label>
       <div className="row">
